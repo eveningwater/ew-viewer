@@ -27,6 +27,17 @@ onMounted(async () => {
     const { createEditor } = await import("ew-iframe-editor");
     const result = createEditor({
       container: host.value,
+      // ew-iframe-editor 会把 iframeStyle 注入到宿主页面的 <head>，
+      // 它的默认样式包含 body,html{overflow:hidden}，会让整个文档无法滚动，
+      // 这里只保留 iframe 自身尺寸相关的规则
+      iframeStyle: `
+        .online-playground .ew-iframe {
+          display: block;
+          width: 100%;
+          height: 100%;
+          border: 0;
+        }
+      `,
       code: {
         html: props.html,
         css: props.css,
