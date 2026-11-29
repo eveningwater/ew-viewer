@@ -102,7 +102,7 @@ jobs:
         env:
           TAG: ${{ github.event_name == 'push' && github.ref_name || format('v{0}', inputs.version) }}
         run: |
-          VERSION="${TAG#v}"
+          export VERSION="${TAG#v}"
           node - <<'NODE'
           const fs = require("node:fs");
           const version = process.env.VERSION;
