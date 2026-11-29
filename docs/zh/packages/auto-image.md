@@ -1,6 +1,6 @@
 # ew-auto-image
 
-长图自动裁剪 + hover 局部放大的图片展示插件。运行时只依赖 `@ew-color-picker/utils`。
+长图自动裁剪 + hover 局部放大的图片展示插件。有一个 peer 依赖 `@ew-color-picker/utils`。
 
 ## 安装
 

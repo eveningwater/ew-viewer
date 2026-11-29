@@ -1,6 +1,6 @@
 # ew-auto-image
 
-A plugin that auto-crops long images and zooms a region on hover. The only runtime dependency is `@ew-color-picker/utils`.
+A plugin that auto-crops long images and zooms a region on hover. One peer dependency: `@ew-color-picker/utils`.
 
 ## Install
 

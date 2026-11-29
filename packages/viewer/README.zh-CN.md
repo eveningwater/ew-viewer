@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-轻量图片预览插件：缩放、旋转、翻转、全屏、缩略图与自动轮播。无第三方 UI 依赖，运行时只依赖 `@ew-color-picker/utils`。
+轻量图片预览插件：缩放、旋转、翻转、全屏、缩略图与自动轮播。无第三方 UI 依赖；有一个 peer 依赖 `@ew-color-picker/utils@^2.0.16`。
 
 更新记录见 [CHANGELOG.zh-CN.md](./CHANGELOG.zh-CN.md)。
 
@@ -53,7 +53,7 @@ new EWViewer([img1, img2]).viewImage();
 </script>
 ```
 
-IIFE 产物已内联 `@ew-color-picker/utils`，全局变量为 `EWViewer`。
+ESM / CJS 产物把 `@ew-color-picker/utils` 保持为外部依赖（只装一份，与 `ew-color-picker` 共用）；IIFE 产物内联它，并暴露 `EWViewer` 全局变量。
 
 ### 样式
 
@@ -120,5 +120,5 @@ CDN 场景用上面的 `<link>` 引入 `dist/style.css`。样式只在文档中�
 **同一容器多个实例？**
 每个实例持有自己的根节点，互不替换；`destroy()` 只移除自己的节点。
 
-**版本要求**
-运行时依赖 `@ew-color-picker/utils@^2.0.16`（该版本才支持 `on(el, type, fn, { signal })` 解绑），低于此版本会出现销毁后监听残留。
+**需要自己安装 `@ew-color-picker/utils` 吗？**
+需要，它是 peer 依赖（>= `2.0.16`，该版本起支持 `on(el, type, fn, { signal })` 解绑）。npm 7+ / pnpm 8+ 会自动安装 peer 依赖；已经用了 `ew-color-picker` 的项目共用同一份。

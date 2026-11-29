@@ -12,7 +12,7 @@ pnpm add ew-viewer
 pnpm add ew-auto-image
 ```
 
-运行时依赖只有 `@ew-color-picker/utils`，不需要额外引入 UI 框架。
+两个包共用一个 peer 依赖 `@ew-color-picker/utils`（npm 7+ / pnpm 8+ 会自动安装），也不需要引入 UI 框架。
 
 ## 引入样式
 

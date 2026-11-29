@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-A lightweight image preview plugin: zoom, rotate, flip, fullscreen, thumbnails and carousel. No third-party UI dependency; the only runtime dependency is `@ew-color-picker/utils`.
+A lightweight image preview plugin: zoom, rotate, flip, fullscreen, thumbnails and carousel. No third-party UI dependency; one peer dependency, `@ew-color-picker/utils@^2.0.16`.
 
 Release notes live in [CHANGELOG.md](./CHANGELOG.md).
 
@@ -53,7 +53,7 @@ new EWViewer([img1, img2]).viewImage();
 </script>
 ```
 
-The IIFE bundle inlines `@ew-color-picker/utils`; the global is `EWViewer`.
+ESM and CJS builds keep `@ew-color-picker/utils` external (installed once, shared with `ew-color-picker`); the IIFE build inlines it and exposes the `EWViewer` global.
 
 ### Styles
 
@@ -120,5 +120,5 @@ The package no longer inserts a `<style>` tag — just `import "ew-viewer/style.
 **Multiple instances in one container?**
 Each instance owns its own root node; `destroy()` only removes its own node.
 
-**Version requirement**
-Runtime dependency is `@ew-color-picker/utils@^2.0.16` (the first version supporting `on(el, type, fn, { signal })` unbinding). Older versions leave listeners behind after destroy.
+**Do I need to install `@ew-color-picker/utils`?**
+Yes, it is a peer dependency (>= `2.0.16`, the first release supporting `on(el, type, fn, { signal })` unbinding). npm 7+ and pnpm 8+ install peer dependencies automatically; projects already using `ew-color-picker` share the same copy.

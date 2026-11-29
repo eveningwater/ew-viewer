@@ -1,4 +1,4 @@
-import { isBoolean, isString } from "@ew-color-picker/utils";
+import { isBoolean, isString } from "./utils";
 
 /** 把 HTML 字符串转成首个元素节点（自动跳过空白文本节点） */
 export function createElement<T extends HTMLElement = HTMLElement>(

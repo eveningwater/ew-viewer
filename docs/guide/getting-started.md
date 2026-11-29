@@ -12,7 +12,7 @@ pnpm add ew-viewer
 pnpm add ew-auto-image
 ```
 
-The only runtime dependency is `@ew-color-picker/utils`; no UI framework is required.
+Both packages share one peer dependency, `@ew-color-picker/utils` (installed automatically by npm 7+ / pnpm 8+), and require no UI framework.
 
 ## Import the styles
 

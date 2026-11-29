@@ -17,6 +17,8 @@ export default defineConfig({
       fileName: (format) => (format === "es" ? "index.js" : "index.cjs"),
     },
     rollupOptions: {
+      // utils 只有 CJS/UMD 产物，源码经 internal/utils.ts 默认导入适配后外部化，
+      // 既能让 ESM 产物在 Node/SSR 可解析，也让使用方与 ew-color-picker 共用同一份
       external: ["@ew-color-picker/utils"],
       output: { exports: "named" },
     },

@@ -1,6 +1,6 @@
 # ew-viewer
 
-图片预览层：缩放、旋转、翻转、全屏、缩略图与无缝滑动的自动轮播。运行时只依赖 `@ew-color-picker/utils`。
+图片预览层：缩放、旋转、翻转、全屏、缩略图与无缝滑动的自动轮播。有一个 peer 依赖 `@ew-color-picker/utils`。
 
 ## 安装
 
@@ -109,5 +109,5 @@ new EWViewer({
 **同一容器多个实例？**
 每个实例持有自己的根节点，互不替换；`destroy()` 只移除自己的节点。
 
-**版本要求**
-运行时依赖 `@ew-color-picker/utils@^2.0.16`（该版本才支持 `on(el, type, fn, { signal })` 解绑）。
+**需要自己安装 `@ew-color-picker/utils` 吗？**
+需要，它是 peer 依赖（>= `2.0.16`）；npm 7+ / pnpm 8+ 会自动安装，已经用了 `ew-color-picker` 的项目共用同一份。

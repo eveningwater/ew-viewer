@@ -5,7 +5,7 @@ import {
   isBrowser,
   on,
   warn,
-} from "@ew-color-picker/utils";
+} from "./internal/utils";
 import { createElement } from "./internal/template";
 import type { AutoImageOptions, AutoImageResolvedOptions } from "./types";
 

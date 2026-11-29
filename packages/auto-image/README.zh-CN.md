@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-长图自动裁剪 + hover 局部放大的图片展示插件。运行时只依赖 `@ew-color-picker/utils`。
+长图自动裁剪 + hover 局部放大的图片展示插件。有一个 peer 依赖 `@ew-color-picker/utils@^2.0.16`。
 
 更新记录见 [CHANGELOG.zh-CN.md](./CHANGELOG.zh-CN.md)。
 
@@ -39,7 +39,7 @@ new EWAutoImage(
 </script>
 ```
 
-全局变量为 `EWAutoImage`，IIFE 产物已内联 `@ew-color-picker/utils`。
+ESM / CJS 产物把 `@ew-color-picker/utils` 保持为外部依赖（与 `ew-color-picker` 共用）；IIFE 产物内联它，并暴露 `EWAutoImage` 全局变量。
 
 ### 样式
 

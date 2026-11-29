@@ -14,7 +14,7 @@ import {
   on,
   removeClass,
   warn,
-} from "@ew-color-picker/utils";
+} from "./internal/utils";
 import {
   addIcon,
   arrowLeftIcon,

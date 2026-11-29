@@ -1,6 +1,6 @@
 # ew-viewer
 
-Image viewer with zoom, rotate, flip, fullscreen, thumbnails and a seamless sliding carousel. The only runtime dependency is `@ew-color-picker/utils`.
+Image viewer with zoom, rotate, flip, fullscreen, thumbnails and a seamless sliding carousel. One peer dependency: `@ew-color-picker/utils`.
 
 ## Install
 
@@ -109,5 +109,5 @@ All DOM access happens inside the constructor and instance methods; outside a br
 **Multiple instances in one container?**
 Each instance owns its own root node; `destroy()` only removes its own node.
 
-**Version requirement**
-Runtime dependency is `@ew-color-picker/utils@^2.0.16` (the first version supporting `on(el, type, fn, { signal })` unbinding).
+**Do I need to install `@ew-color-picker/utils`?**
+Yes, it is a peer dependency (>= `2.0.16`); npm 7+ and pnpm 8+ install it automatically, and existing `ew-color-picker` users share the same copy.

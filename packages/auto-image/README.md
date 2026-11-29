@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-A plugin that auto-crops long images and zooms a region on hover. The only runtime dependency is `@ew-color-picker/utils`.
+A plugin that auto-crops long images and zooms a region on hover. One peer dependency: `@ew-color-picker/utils@^2.0.16`.
 
 Release notes live in [CHANGELOG.md](./CHANGELOG.md).
 
@@ -39,7 +39,7 @@ One container can hold multiple instances; each renders its own `.ew-auto-image-
 </script>
 ```
 
-The global is `EWAutoImage`; the IIFE bundle inlines `@ew-color-picker/utils`.
+ESM and CJS builds keep `@ew-color-picker/utils` external (shared with `ew-color-picker`); the IIFE build inlines it and exposes the `EWAutoImage` global.
 
 ### Styles
 
