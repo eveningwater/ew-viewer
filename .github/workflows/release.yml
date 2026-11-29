@@ -63,7 +63,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json packages/viewer/package.json packages/auto-image/package.json
-          git commit -m "chore(release): v$VERSION"
+          if git diff --cached --quiet; then
+            # 版本号与当前一致时没有需要提交的内容，直接给当前 HEAD 打 tag
+            echo "版本已是 $VERSION，跳过提交"
+          else
+            git commit -m "chore(release): v$VERSION"
+          fi
           git tag "v$VERSION"
           git push origin "HEAD:${{ github.event.repository.default_branch }}"
           git push origin "v$VERSION"
