@@ -1,0 +1,8 @@
+{
+  "name": "ew-viewer",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm site:build",
+  "assets": {
+    "directory": "./docs/.vitepress/dist"
+  }
+}

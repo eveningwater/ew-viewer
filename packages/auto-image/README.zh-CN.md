@@ -1,0 +1,83 @@
+# ew-auto-image
+
+[English](./README.md) | 简体中文
+
+长图自动裁剪 + hover 局部放大的图片展示插件。运行时只依赖 `@ew-color-picker/utils`。
+
+更新记录见 [CHANGELOG.zh-CN.md](./CHANGELOG.zh-CN.md)。
+
+## 安装
+
+```bash
+npm i ew-auto-image
+```
+
+## 快速开始
+
+### ESM
+
+```ts
+import "ew-auto-image/style.css";
+import EWAutoImage from "ew-auto-image";
+
+new EWAutoImage(
+  "https://example.com/long.png",
+  { scale: 16 / 9, alt: "长图" },
+  document.querySelector(".host")!
+);
+```
+
+同一容器可以创建多个实例，各自渲染自己的 `.ew-auto-image-item`，互不覆盖。
+
+### CDN
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/ew-auto-image/dist/style.css" />
+<script src="https://unpkg.com/ew-auto-image/dist/index.iife.js"></script>
+<script>
+  new EWAutoImage("/long.png", {}, document.body);
+</script>
+```
+
+全局变量为 `EWAutoImage`，IIFE 产物已内联 `@ew-color-picker/utils`。
+
+### 样式
+
+包内不做运行时样式注入，需要由使用方自行引入一份 CSS：
+
+```ts
+import "ew-auto-image/style.css";
+```
+
+CDN 场景用上面的 `<link>` 引入 `dist/style.css`。样式只在文档中引入一次即可，多实例共享，`destroy()` 不会移除它。
+
+## 选项
+
+| 选项 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `scale` | `number` | `16 / 9` | 宽高比（不是缩放倍数），决定裁剪高度 |
+| `alt` | `string` | `'图片加载中'` | 图片 `alt` |
+| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | hover 放大跟随的轴向 |
+
+## 方法
+
+| 方法 | 说明 |
+| --- | --- |
+| `update(url, options?)` | 更新图片地址与配置，同时同步内部 `url` |
+| `destroy()` | 解绑事件、清除定时器并移除节点 |
+
+## 与旧版插件的差异
+
+- **移除**运行时样式注入与 `injectStyle`、`styleNonce` 选项，样式改为静态引入 `ew-auto-image/style.css`；原先注入的 `ew-auto-image-style` 节点不再产生。
+- `update()` 会同步内部 `url`，后续 `render()` 不再使用旧地址。
+- 同容器多张长图全部渲染，不再因为“容器里已有 `.ew-auto-image-item`”而跳过。
+- hover 层 `display` 从 `initial` 改为 `block`，避免 `div` 被解析为 `inline`。
+- `destroy()` 现在会一并解绑事件、清理 `mouseleave` 的延时定时器。
+
+## 常见问题
+
+**hover 放大不跟随鼠标？**
+`direction` 决定轴向：`vertical` 只跟随水平方向、`horizontal` 只跟随垂直方向，与旧版一致。
+
+**SSR / Node 环境？**
+构造时会检测浏览器环境，非浏览器环境 `warn` 后直接返回，不会访问 DOM API。

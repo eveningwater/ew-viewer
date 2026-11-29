@@ -1,0 +1,18 @@
+{
+  "name": "playground",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:docs": "vite build --outDir=../docs/.vitepress/dist/playground --emptyOutDir"
+  },
+  "dependencies": {
+    "ew-auto-image": "workspace:*",
+    "ew-viewer": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}

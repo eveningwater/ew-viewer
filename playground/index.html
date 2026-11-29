@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ew-viewer / ew-auto-image playground</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f5f6f8;
+        color: #1f2329;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 8px;
+      }
+      .tip {
+        color: #646a73;
+        font-size: 13px;
+        margin-bottom: 24px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+      .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      .card h2 {
+        font-size: 15px;
+        margin: 0 0 6px;
+      }
+      .card p {
+        font-size: 12px;
+        color: #646a73;
+        margin: 0 0 12px;
+        line-height: 1.6;
+      }
+      .card button {
+        border: 1px solid #d0d3d6;
+        background: #fff;
+        border-radius: 6px;
+        padding: 6px 12px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .card button:hover {
+        border-color: #3370ff;
+        color: #3370ff;
+      }
+      .section-title {
+        grid-column: 1 / -1;
+        font-size: 16px;
+        margin: 8px 0 0;
+      }
+      .auto-image-host {
+        position: relative;
+        width: 100%;
+        border-radius: 8px;
+      }
+      .auto-image-hint {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 1001;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: rgba(17, 17, 17, 0.68);
+        color: #fff;
+        font-size: 12px;
+        line-height: 1.4;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: opacity 0.15s linear, transform 0.15s linear;
+        pointer-events: none;
+      }
+      .auto-image-card:hover .auto-image-hint {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .auto-image-host .ew-auto-image-item + .ew-auto-image-item {
+        margin-top: 12px;
+      }
+      .card .auto-image-host + button {
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ew-viewer / ew-auto-image playground</h1>
+    <p class="tip">
+      ew-viewer 五个交互场景；ew-auto-image 五个内联示例（长图已裁剪，鼠标移入可看局部放大）。
+    </p>
+    <div class="grid" id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+.online-playground {
+  margin: 16px 0 24px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* ew-iframe-editor 插入的 iframe 默认是 300x150，这里让它铺满容器 */
+.online-playground iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
