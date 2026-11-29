@@ -11,9 +11,9 @@ import {
   isObject,
   isString,
   isValidNumber,
+  logger,
   on,
   removeClass,
-  warn,
 } from "./internal/utils";
 import {
   addIcon,
@@ -217,7 +217,7 @@ class EWViewer {
 
   constructor(options: EWViewerOptionsUnion) {
     if (!isBrowser) {
-      warn("[ew-viewer]: EWViewer 只能在浏览器环境中使用");
+      logger.warn("EWViewer 只能在浏览器环境中使用");
       return;
     }
     this.computedImageRatio = normalizeRatio(this.config.imageRatio);
@@ -240,7 +240,7 @@ class EWViewer {
       .map(toImageSource)
       .filter((item): item is string => !!item);
     if (sources.length === 0) {
-      warn("[ew-viewer]: 传入的图片地址不合法");
+      logger.warn("传入的图片地址不合法");
       return false;
     }
     const metas = await Promise.all(sources.map(measure));
@@ -248,7 +248,7 @@ class EWViewer {
     const styles: ImageMeta[] = [];
     metas.forEach((meta, index) => {
       if (!meta) {
-        warn(`[ew-viewer]: 图片加载失败，已忽略：${sources[index]}`);
+        logger.warn(`图片加载失败，已忽略：${sources[index]}`);
         return;
       }
       list.push(sources[index]);
@@ -279,12 +279,12 @@ class EWViewer {
       this.validateRatio();
       this.computedImageRatio = normalizeRatio(this.config.imageRatio);
       if (img === undefined || img === null) {
-        warn("[ew-viewer]: 未提供 img 参数");
+        logger.warn("未提供 img 参数");
         return false;
       }
       return this.resolveImages(Array.isArray(img) ? img : [img]);
     }
-    warn("[ew-viewer]: 传入的参数不合法");
+    logger.warn("传入的参数不合法");
     return false;
   }
 
@@ -292,14 +292,14 @@ class EWViewer {
     const { minImageRatio, maxImageRatio } = this.config;
     if (!this.rangeRation(minImageRatio)) {
       this.config.minImageRatio = 0.1;
-      warn("[ew-viewer]: minImageRatio 应在 0 到 1 之间");
+      logger.warn("minImageRatio 应在 0 到 1 之间");
     }
     if (!this.rangeRation(maxImageRatio)) {
       this.config.maxImageRatio = 1;
-      warn("[ew-viewer]: maxImageRatio 应在 0 到 1 之间");
+      logger.warn("maxImageRatio 应在 0 到 1 之间");
     }
     if (this.config.minImageRatio > this.config.maxImageRatio) {
-      warn("[ew-viewer]: minImageRatio 不应大于 maxImageRatio");
+      logger.warn("minImageRatio 不应大于 maxImageRatio");
     }
   }
 

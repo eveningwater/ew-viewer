@@ -3,8 +3,8 @@ import {
   checkContainer,
   getRect,
   isBrowser,
+  logger,
   on,
-  warn,
 } from "./internal/utils";
 import { createElement } from "./internal/template";
 import type { AutoImageOptions, AutoImageResolvedOptions } from "./types";
@@ -50,11 +50,11 @@ class EWAutoImage {
     container?: HTMLElement | string
   ) {
     if (!isBrowser) {
-      warn("[ew-auto-image]: EWAutoImage 只能在浏览器环境中使用");
+      logger.warn("EWAutoImage 只能在浏览器环境中使用");
       return;
     }
     if (!url) {
-      warn("[ew-auto-image]: 需要传入图片地址");
+      logger.warn("需要传入图片地址");
     }
     this.url = url ?? "";
     this.options = mergeOptions(DEFAULT_OPTIONS, options);

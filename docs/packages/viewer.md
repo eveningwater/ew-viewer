@@ -110,4 +110,4 @@ All DOM access happens inside the constructor and instance methods; outside a br
 Each instance owns its own root node; `destroy()` only removes its own node.
 
 **Do I need to install `@ew-color-picker/utils`?**
-Yes, it is a peer dependency (>= `2.0.16`); npm 7+ and pnpm 8+ install it automatically, and existing `ew-color-picker` users share the same copy.
+Yes, it is a peer dependency (>= `2.0.18`); npm 7+ and pnpm 8+ install it automatically, and existing `ew-color-picker` users share the same copy.
