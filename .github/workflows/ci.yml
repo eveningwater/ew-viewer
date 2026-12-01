@@ -27,14 +27,5 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Test
-        run: pnpm test
-
-      - name: Build packages
-        run: pnpm build
-
       - name: Build site (docs + playground)
         run: pnpm site:build

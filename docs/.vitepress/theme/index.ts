@@ -1,8 +1,8 @@
 import DefaultTheme from "vitepress/theme";
 import ViewerPlayground from "./components/ViewerPlayground.vue";
 import AutoImagePlayground from "./components/AutoImagePlayground.vue";
-import "../../../packages/viewer/src/viewer.css";
-import "../../../packages/auto-image/src/auto-image.css";
+import "ew-viewer/style.css";
+import "ew-auto-image/style.css";
 import "./custom.css";
 
 export default {

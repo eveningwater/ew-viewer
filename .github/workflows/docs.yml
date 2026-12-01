@@ -6,7 +6,6 @@ on:
     paths:
       - "docs/**"
       - "playground/**"
-      - "packages/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - ".github/workflows/docs.yml"
@@ -45,7 +44,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build site (docs + playground)
-        run: pnpm build && pnpm site:build
+        run: pnpm site:build
 
       - uses: actions/configure-pages@v5
 

@@ -4,6 +4,8 @@ English | [简体中文](./CHANGELOG.zh-CN.md)
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and both packages follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with a shared version number.
 
+> The package sources now live in [`ew-solid-ui`](https://github.com/eveningwater/ew-solid-ui), which is where releases are cut. This file keeps the history up to `0.0.2`; this repository only maintains the documentation site and playground from here on.
+
 ## [0.0.2] - 2026-12-01
 
 ### ew-auto-image

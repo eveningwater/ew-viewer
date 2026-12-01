@@ -1,10 +1,5 @@
-import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
 import type { DefaultTheme } from "vitepress";
-
-/** 把 packages 下的源码路径解析为绝对路径，供在线示例直接引用工作区代码 */
-const packageEntry = (path: string) =>
-  fileURLToPath(new URL(`../../packages/${path}`, import.meta.url));
 
 const socialLinks = [
   { icon: "github", link: "https://github.com/eveningwater/ew-viewer" },
@@ -95,14 +90,6 @@ export default defineConfig({
           message: "MIT License",
           copyright: "ew-viewer / ew-auto-image",
         },
-      },
-    },
-  },
-  vite: {
-    resolve: {
-      alias: {
-        "ew-viewer": packageEntry("viewer/src/index.ts"),
-        "ew-auto-image": packageEntry("auto-image/src/index.ts"),
       },
     },
   },

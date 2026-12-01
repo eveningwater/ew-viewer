@@ -1,7 +1,7 @@
 import EWViewer from "ew-viewer";
 import EWAutoImage from "ew-auto-image";
-import "../../packages/viewer/src/viewer.css";
-import "../../packages/auto-image/src/auto-image.css";
+import "ew-viewer/style.css";
+import "ew-auto-image/style.css";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
