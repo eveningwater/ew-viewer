@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-长图自动裁剪 + hover 局部放大的图片展示插件。有一个 peer 依赖 `@ew-color-picker/utils@^2.0.18`。
+长图自动裁剪 + hover 跟随光标平移的图片展示插件。有一个 peer 依赖 `@ew-color-picker/utils@^2.0.18`。
 
 更新记录见 [CHANGELOG.zh-CN.md](./CHANGELOG.zh-CN.md)。
 
@@ -57,7 +57,6 @@ CDN 场景用上面的 `<link>` 引入 `dist/style.css`。样式只在文档中�
 | --- | --- | --- | --- |
 | `scale` | `number` | `16 / 9` | 宽高比（不是缩放倍数），决定裁剪高度 |
 | `alt` | `string` | `'图片加载中'` | 图片 `alt` |
-| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | hover 放大跟随的轴向 |
 
 ## 方法
 
@@ -68,6 +67,8 @@ CDN 场景用上面的 `<link>` 引入 `dist/style.css`。样式只在文档中�
 
 ## 与旧版插件的差异
 
+- **改变** hover 交互：长图在固定框内二维平移（光标 x/y 映射到 `object-position` 的 x/y），不再由 `direction` 控制单一轴向，该选项已移除。
+- **移除**变暗遮罩，只保留底部进度条。
 - **移除**运行时样式注入与 `injectStyle`、`styleNonce` 选项，样式改为静态引入 `ew-auto-image/style.css`；原先注入的 `ew-auto-image-style` 节点不再产生。
 - `update()` 会同步内部 `url`，后续 `render()` 不再使用旧地址。
 - 同容器多张长图全部渲染，不再因为“容器里已有 `.ew-auto-image-item`”而跳过。
@@ -76,8 +77,8 @@ CDN 场景用上面的 `<link>` 引入 `dist/style.css`。样式只在文档中�
 
 ## 常见问题
 
-**hover 放大不跟随鼠标？**
-`direction` 决定轴向：`vertical` 只跟随水平方向、`horizontal` 只跟随垂直方向，与旧版一致。
+**hover 时图片不跟随光标？**
+确认已引入 `ew-auto-image/style.css`；缺少样式时叠加层会一直显示且无法平移。
 
 **SSR / Node 环境？**
 构造时会检测浏览器环境，非浏览器环境 `warn` 后直接返回，不会访问 DOM API。

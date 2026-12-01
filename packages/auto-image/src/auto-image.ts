@@ -12,7 +12,6 @@ import type { AutoImageOptions, AutoImageResolvedOptions } from "./types";
 const DEFAULT_OPTIONS: AutoImageResolvedOptions = {
   scale: 16 / 9,
   alt: "图片加载中",
-  direction: "vertical",
 };
 
 /** 合并配置，忽略值为 undefined 的键，避免显式传 undefined 时覆盖默认值 */
@@ -38,7 +37,6 @@ class EWAutoImage {
   url = "";
   options: AutoImageResolvedOptions = mergeOptions(DEFAULT_OPTIONS);
   $dom: Record<string, HTMLElement | null> = {};
-  isMouseDown = false;
 
   private ac: AbortController | null = null;
   private leaveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -76,7 +74,6 @@ class EWAutoImage {
           </div>
           <div class="ew-auto-image-item-show">
             <img class="ew-auto-image-item-full-img" />
-            <div class="ew-auto-image-item-full-long-progress-mask"></div>
             <div class="ew-auto-image-item-full-long-progress"></div>
           </div>
         </div>
@@ -93,10 +90,6 @@ class EWAutoImage {
         ? $(".ew-auto-image-item-full-img", preview)
         : null,
       $fullImg: $(".ew-auto-image-item-show > .ew-auto-image-item-full-img", el),
-      $fullProgressMask: $(
-        ".ew-auto-image-item-full-long-progress-mask",
-        el
-      ),
       $fullProgress: $(".ew-auto-image-item-full-long-progress", el),
     };
     this.syncSource();
@@ -119,40 +112,28 @@ class EWAutoImage {
   private bindEvent() {
     const preview = this.$dom.$imageItemPreview;
     const fullImg = this.$dom.$fullImg;
-    const mask = this.$dom.$fullProgressMask;
     const progress = this.$dom.$fullProgress;
     const el = this.$dom.$el;
-    if (!preview || !fullImg || !mask || !progress || !el) {
+    if (!preview || !fullImg || !progress || !el) {
       return;
     }
     this.ac = new AbortController();
     const { signal } = this.ac;
+    const toPercent = (value: number) =>
+      Math.min(100, Math.max(0, Math.ceil(Number(value.toFixed(2)))));
     const handleMove = (e: MouseEvent) => {
       const { width, left, height, top } = getRect(el);
-      const verValue = Math.ceil(
-        Number((((e.clientX - left) / width) * 100).toFixed(2))
-      );
-      const horValue = Math.ceil(
-        Number((((e.clientY - top) / height) * 100).toFixed(2))
-      );
-      const { direction } = this.options;
-      fullImg.style.objectPosition = `${
-        direction === "horizontal" ? horValue : 0
-      }% ${direction === "vertical" ? verValue : 0}%`;
+      const x = toPercent(((e.clientX - left) / width) * 100);
+      const y = toPercent(((e.clientY - top) / height) * 100);
+      // 长图在固定框内二维平移：横向位置对应图片横向偏移，纵向位置对应纵向偏移
+      fullImg.style.objectPosition = `${x}% ${y}%`;
       fullImg.style.display = "block";
-      mask.style.display = "block";
-      progress.style.width = `${verValue}%`;
+      progress.style.width = `${y}%`;
     };
     on(
       preview,
       "mouseenter",
-      (e: Event) => {
-        if (this.isMouseDown) {
-          return;
-        }
-        this.isMouseDown = true;
-        handleMove(e as MouseEvent);
-      },
+      (e: Event) => handleMove(e as MouseEvent),
       { signal }
     );
     on(
@@ -171,7 +152,6 @@ class EWAutoImage {
         this.leaveTimer = setTimeout(() => {
           this.leaveTimer = null;
           fullImg.style.display = "none";
-          mask.style.display = "none";
           fullImg.style.objectPosition = "0 0";
           progress.style.width = "0";
         }, 100);

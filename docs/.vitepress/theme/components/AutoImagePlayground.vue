@@ -13,8 +13,8 @@ const html = computed(
 <div id="host" class="host"></div>
 <p>${
     isZh.value
-      ? "长图被裁成 16:9，鼠标移入后局部放大跟随。"
-      : "The long image is cropped to 16:9; hover to zoom a region that follows the cursor."
+      ? "长图被裁成 16:9，鼠标移入后在固定框内跟随光标平移。"
+      : "The long image is cropped to 16:9; hover to pan it inside the fixed frame."
   }</p>`
 );
 

@@ -1,6 +1,6 @@
 # ew-auto-image
 
-长图自动裁剪 + hover 局部放大的图片展示插件。有一个 peer 依赖 `@ew-color-picker/utils`。
+长图自动裁剪 + hover 跟随光标平移的图片展示插件。有一个 peer 依赖 `@ew-color-picker/utils`。
 
 ## 安装
 
@@ -45,7 +45,6 @@ new EWAutoImage(
 | --- | --- | --- | --- |
 | `scale` | `number` | `16 / 9` | 宽高比（不是缩放倍数），决定裁剪高度 |
 | `alt` | `string` | `'图片加载中'` | 图片 `alt` |
-| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | hover 放大跟随的轴向 |
 
 ## 方法
 
@@ -57,14 +56,14 @@ new EWAutoImage(
 ## 行为说明
 
 - 裁剪由 `scale` 决定：容器宽度固定，预览区高度为 `宽度 / scale`，长图按 `object-fit: cover` 裁切。
-- hover 时叠加一层完整长图，`direction` 控制跟随轴向：`vertical` 只跟随水平方向、`horizontal` 只跟随垂直方向。
-- 鼠标移出后 100ms 隐藏放大层，避免移动过程中闪烁。
-- 底部进度条宽度等于横向进度百分比，可当作“当前看的是长图哪一段”的提示。
+- hover 时叠加一层完整长图，并按光标位置二维平移：光标 x/y 映射到 `object-position` 的 x/y，横向、纵向移动分别查看长图对应区域；固定框尺寸不变，图片不缩放。
+- 鼠标移出后 100ms 隐藏平移层，避免移动过程中闪烁。
+- 底部进度条宽度等于纵向百分比，可当作“当前看的是长图哪一段”的提示。
 
 ## 常见问题
 
-**hover 放大不跟随鼠标？**
-`direction` 决定轴向：`vertical` 只跟随水平方向、`horizontal` 只跟随垂直方向。
+**hover 时图片不跟随光标？**
+确认已引入样式文件；缺少 `.ew-auto-image-item-show` 相关规则时，叠加层会一直显示且无法平移。
 
 **样式没生效？**
 包内不做运行时样式注入，需要 `import "ew-auto-image/style.css"`（IIFE 场景引入 `dist/style.css`）。

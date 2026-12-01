@@ -4,6 +4,17 @@
 
 `ew-auto-image` 的重要变更都记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [未发布]
+
+### 变更
+
+- hover 改为在固定框内二维平移长图：光标 x/y 映射到 `object-position` 的 x/y，图片保持原比例不缩放。
+
+### 移除
+
+- `direction` 选项，平移固定为二维。
+- hover 时的变暗遮罩，只保留底部进度条。
+
 ## [0.0.1] - 2026-11-29
 
 首次公开发布，从旧的 `ewAutoImage` 插件拆分而来。

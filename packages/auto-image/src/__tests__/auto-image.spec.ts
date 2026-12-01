@@ -79,7 +79,7 @@ describe("EWAutoImage", () => {
     });
   });
 
-  it("mousemove 依据容器矩形计算 objectPosition 与进度条", () => {
+  it("mousemove 依据容器矩形二维计算 objectPosition 与进度条", () => {
     const rect = {
       width: 200,
       height: 100,
@@ -105,16 +105,12 @@ describe("EWAutoImage", () => {
     const fullImg = container.querySelector(
       ".ew-auto-image-item-show > .ew-auto-image-item-full-img"
     ) as HTMLElement;
-    const mask = container.querySelector(
-      ".ew-auto-image-item-full-long-progress-mask"
-    ) as HTMLElement;
     const progress = container.querySelector(
       ".ew-auto-image-item-full-long-progress"
     ) as HTMLElement;
-    expect(fullImg.style.objectPosition).toBe("0% 50%");
+    expect(fullImg.style.objectPosition).toBe("50% 20%");
     expect(fullImg.style.display).toBe("block");
-    expect(mask.style.display).toBe("block");
-    expect(progress.style.width).toBe("50%");
+    expect(progress.style.width).toBe("20%");
   });
 
   it("destroy 移除节点", () => {

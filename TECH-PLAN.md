@@ -259,7 +259,7 @@ export type {
 | --- | --- | --- | --- |
 | `scale` | `number` | `16 / 9` | 不变（宽高比，非缩放倍数） |
 | `alt` | `string` | `'图片加载中'` | 不变 |
-| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | 不变 |
+| `direction` | — | — | 移除，hover 固定为二维平移（光标 x/y → `object-position` x/y） |
 | `injectStyle` / `styleNonce` | `boolean` / `string` | `true` / `undefined` | 新增 |
 
 方法：`update(url, options?)` / `destroy()`。`update()` 修复为同时更新内部 `url`。

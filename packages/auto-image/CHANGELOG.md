@@ -4,6 +4,17 @@ English | [简体中文](./CHANGELOG.zh-CN.md)
 
 All notable changes to `ew-auto-image` are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Hover now pans the long image in two dimensions inside the fixed frame: the cursor x/y position maps to `object-position` x/y, and the image keeps its scale.
+
+### Removed
+
+- The `direction` option; panning is always two-dimensional.
+- The darkening overlay on hover; only the bottom progress bar remains.
+
 ## [0.0.1] - 2026-11-29
 
 First public release, extracted from the legacy `ewAutoImage` plugin.

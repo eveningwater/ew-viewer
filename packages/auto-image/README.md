@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-A plugin that auto-crops long images and zooms a region on hover. One peer dependency: `@ew-color-picker/utils@^2.0.18`.
+A plugin that auto-crops long images and pans them inside a fixed frame on hover. One peer dependency: `@ew-color-picker/utils@^2.0.18`.
 
 Release notes live in [CHANGELOG.md](./CHANGELOG.md).
 
@@ -57,7 +57,6 @@ With the CDN build, use the `<link>` shown above to load `dist/style.css`. Impor
 | --- | --- | --- | --- |
 | `scale` | `number` | `16 / 9` | Aspect ratio (not a zoom factor); determines the crop height |
 | `alt` | `string` | `'图片加载中'` | Image `alt` |
-| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | Axis followed by the hover zoom |
 
 ## Methods
 
@@ -68,6 +67,8 @@ With the CDN build, use the `<link>` shown above to load `dist/style.css`. Impor
 
 ## Differences from the legacy plugin
 
+- **Changed** the hover interaction: the long image now pans in two dimensions inside the fixed frame (cursor x/y maps to `object-position` x/y) instead of following a single axis controlled by `direction`; the option was removed.
+- **Removed** the darkening overlay; only the bottom progress bar remains.
 - **Removed** runtime style injection and the `injectStyle` / `styleNonce` options; styles are imported statically via `ew-auto-image/style.css`, and the injected `ew-auto-image-style` node no longer exists.
 - `update()` syncs the internal `url`, so later `render()` calls no longer reuse the old address.
 - All long images in one container are rendered, instead of being skipped once any `.ew-auto-image-item` exists.
@@ -76,8 +77,8 @@ With the CDN build, use the `<link>` shown above to load `dist/style.css`. Impor
 
 ## FAQ
 
-**The hover zoom does not follow the cursor?**
-`direction` controls the axis: `vertical` follows the horizontal direction only, `horizontal` follows the vertical direction only — same as the legacy plugin.
+**The hover layer does not follow the cursor?**
+Make sure `ew-auto-image/style.css` is imported; without it the overlay is visible from the start and nothing pans.
 
 **SSR / Node environment?**
 The constructor checks for a browser environment; elsewhere it logs a warning and returns without touching DOM APIs.

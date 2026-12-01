@@ -2,6 +2,19 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and both packages share one version number under [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### ew-auto-image
+
+#### Changed
+
+- Hover now pans the long image in two dimensions inside the fixed frame (cursor x/y maps to `object-position` x/y); the image keeps its scale.
+
+#### Removed
+
+- The `direction` option.
+- The darkening overlay on hover; only the bottom progress bar remains.
+
 ## [0.0.1] - 2026-11-29
 
 First public release of `ew-viewer` and `ew-auto-image`, split out of the legacy `ewViewer` / `ewAutoImage` plugins into standalone npm packages.

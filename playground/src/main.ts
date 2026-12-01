@@ -109,12 +109,12 @@ card("自定义图标", "替换关闭 / 缩放图标为文字，验证图标配�
   }).viewImage();
 });
 
-sectionTitle("ew-auto-image：长图裁剪 + hover 局部放大");
+sectionTitle("ew-auto-image：长图裁剪 + hover 跟随平移");
 
 autoImageCard(
   "默认裁剪",
-  "默认 scale 16/9，hover 时横向跟随鼠标。",
-  "自动裁剪 16:9 · 悬停手动查看局部",
+  "默认 scale 16/9，hover 时长图在固定框内跟随光标平移。",
+  "自动裁剪 16:9 · 悬停跟随光标平移",
   (host) => {
     new EWAutoImage(longImage, { alt: "长图" }, host);
   }
@@ -123,18 +123,9 @@ autoImageCard(
 autoImageCard(
   "自定义比例",
   "scale: 4/3，裁剪区域更高。",
-  "自动裁剪 4:3 · 悬停手动查看局部",
+  "自动裁剪 4:3 · 悬停跟随光标平移查看",
   (host) => {
     new EWAutoImage(longImage, { scale: 4 / 3, alt: "长图" }, host);
-  }
-);
-
-autoImageCard(
-  "纵向跟随",
-  "direction: 'horizontal'，hover 时纵向跟随鼠标。",
-  "自动裁剪 16:9 · 悬停手动纵向查看",
-  (host) => {
-    new EWAutoImage(longImage, { direction: "horizontal" }, host);
   }
 );
 
