@@ -26,7 +26,7 @@
 pnpm add ew-viewer ew-auto-image
 ```
 
-当前版本：`0.0.1` · 更新记录见 [CHANGELOG.zh-CN.md](./CHANGELOG.zh-CN.md)
+当前版本：`0.0.2` · 更新记录见 [CHANGELOG.zh-CN.md](./CHANGELOG.zh-CN.md)
 
 - 文档站（中文）：https://eveningwater.github.io/ew-viewer/zh/
 - 文档站（英文）：https://eveningwater.github.io/ew-viewer/

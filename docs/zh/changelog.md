@@ -2,7 +2,7 @@
 
 本项目的重要变更都记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，两个包共享同一个版本号，遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [未发布]
+## [0.0.2] - 2026-12-01
 
 ### ew-auto-image
 

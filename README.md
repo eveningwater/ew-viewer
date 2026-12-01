@@ -26,7 +26,7 @@ Two vanilla-TS image display packages, developed as a pnpm monorepo. No UI frame
 pnpm add ew-viewer ew-auto-image
 ```
 
-Latest release: `0.0.1` · [Changelog](https://eveningwater.github.io/ew-viewer/changelog.html)
+Latest release: `0.0.2` · [Changelog](https://eveningwater.github.io/ew-viewer/changelog.html)
 
 - Documentation: https://eveningwater.github.io/ew-viewer/
 - Chinese docs: https://eveningwater.github.io/ew-viewer/zh/
