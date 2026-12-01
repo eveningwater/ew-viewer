@@ -17,6 +17,10 @@ All notable changes to this project are documented in this file. The format is b
 - The `direction` option.
 - The darkening overlay on hover; only the bottom progress bar remains.
 
+### Dependencies
+
+- Bump the `@ew-color-picker/utils` peer dependency to `^2.0.23` for both packages.
+
 ## [0.0.1] - 2026-11-29
 
 First public release of `ew-viewer` and `ew-auto-image`, extracted into standalone npm packages from the legacy `ewViewer` / `ewAutoImage` plugins.

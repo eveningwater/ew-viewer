@@ -40,14 +40,14 @@ importers:
   packages/auto-image:
     devDependencies:
       '@ew-color-picker/utils':
-        specifier: ^2.0.18
-        version: 2.0.18
+        specifier: ^2.0.23
+        version: 2.0.23
 
   packages/viewer:
     devDependencies:
       '@ew-color-picker/utils':
-        specifier: ^2.0.18
-        version: 2.0.18
+        specifier: ^2.0.23
+        version: 2.0.23
 
   playground:
     dependencies:
@@ -349,10 +349,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ew-color-picker/utils@2.0.18':
-    resolution: {integrity: sha512-JUsbqWdDrSRplnCYBJk5mOVVhkke9L8DHPzXx5r4wJzgSAgRoYkIdVcJQlS57i6llJyQ9ZYbHEJ0Ji1xBbE/LA==}
+  '@ew-color-picker/utils@2.0.23':
+    resolution: {integrity: sha512-OK0z4a4jsj/K2OgZEB6klITehRVjmlcZ+W7mYJQ6eNZrIK8/3oJkgGFSs+W/ouICYUG38xymS1r0KSGS+i6CHg==}
     peerDependencies:
-      '@ew-color-picker/core': ^2.0.18
+      '@ew-color-picker/core': ^2.0.23
     peerDependenciesMeta:
       '@ew-color-picker/core':
         optional: true
@@ -1821,7 +1821,7 @@ snapshots:
   '@esbuild/win32-x64@0.21.5':
     optional: true
 
-  '@ew-color-picker/utils@2.0.18': {}
+  '@ew-color-picker/utils@2.0.23': {}
 
   '@iconify-json/simple-icons@1.2.104':
     dependencies:

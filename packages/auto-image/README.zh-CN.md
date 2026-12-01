@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-长图自动裁剪 + hover 跟随光标平移的图片展示插件。有一个 peer 依赖 `@ew-color-picker/utils@^2.0.18`。
+长图自动裁剪 + hover 跟随光标平移的图片展示插件。有一个 peer 依赖 `@ew-color-picker/utils@^2.0.23`。
 
 更新记录见 [CHANGELOG.zh-CN.md](./CHANGELOG.zh-CN.md)。
 

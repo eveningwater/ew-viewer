@@ -15,6 +15,10 @@
 - `direction` 选项。
 - hover 时的变暗遮罩，只保留底部进度条。
 
+### 依赖
+
+- 两个包的 `@ew-color-picker/utils` peer 依赖升级到 `^2.0.23`。
+
 ## [0.0.1] - 2026-11-29
 
 `ew-viewer` 与 `ew-auto-image` 首次公开发布，从旧的 `ewViewer` / `ewAutoImage` 插件拆分为独立 npm 包。

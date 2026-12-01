@@ -110,4 +110,4 @@ new EWViewer({
 每个实例持有自己的根节点，互不替换；`destroy()` 只移除自己的节点。
 
 **需要自己安装 `@ew-color-picker/utils` 吗？**
-需要，它是 peer 依赖（>= `2.0.18`）；npm 7+ / pnpm 8+ 会自动安装，已经用了 `ew-color-picker` 的项目共用同一份。
+需要，它是 peer 依赖（>= `2.0.23`）；npm 7+ / pnpm 8+ 会自动安装，已经用了 `ew-color-picker` 的项目共用同一份。

@@ -9,7 +9,7 @@ Two standalone npm packages for image display, managed in a pnpm monorepo.
 | [ew-viewer](./packages/viewer) | Image preview: zoom, rotate, flip, fullscreen, thumbnails, carousel | ESM / CJS / IIFE + d.ts |
 | [ew-auto-image](./packages/auto-image) | Auto-crop long images + hover to zoom a region | ESM / CJS / IIFE + d.ts |
 
-Both packages share one peer dependency, `@ew-color-picker/utils@^2.0.18`. It is never bundled into the ESM/CJS builds, so projects already using `ew-color-picker` reuse the same copy; only the IIFE build inlines it.
+Both packages share one peer dependency, `@ew-color-picker/utils@^2.0.23`. It is never bundled into the ESM/CJS builds, so projects already using `ew-color-picker` reuse the same copy; only the IIFE build inlines it.
 
 ## Structure
 

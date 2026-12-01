@@ -15,6 +15,10 @@ All notable changes to `ew-auto-image` are documented in this file. The format i
 - The `direction` option; panning is always two-dimensional.
 - The darkening overlay on hover; only the bottom progress bar remains.
 
+### Dependencies
+
+- Bump the `@ew-color-picker/utils` peer dependency to `^2.0.23`.
+
 ## [0.0.1] - 2026-11-29
 
 First public release, extracted from the legacy `ewAutoImage` plugin.

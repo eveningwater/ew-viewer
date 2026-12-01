@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-A plugin that auto-crops long images and pans them inside a fixed frame on hover. One peer dependency: `@ew-color-picker/utils@^2.0.18`.
+A plugin that auto-crops long images and pans them inside a fixed frame on hover. One peer dependency: `@ew-color-picker/utils@^2.0.23`.
 
 Release notes live in [CHANGELOG.md](./CHANGELOG.md).
 

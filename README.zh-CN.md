@@ -9,7 +9,7 @@
 | [ew-viewer](./packages/viewer) | 图片预览：缩放、旋转、翻转、全屏、缩略图、自动轮播 | ESM / CJS / IIFE + d.ts |
 | [ew-auto-image](./packages/auto-image) | 长图自动裁剪 + hover 跟随光标平移 | ESM / CJS / IIFE + d.ts |
 
-两个包共用同一个 peer 依赖 `@ew-color-picker/utils@^2.0.18`：ESM/CJS 产物不内联它，已经用了 `ew-color-picker` 的项目会复用同一份；只有 IIFE 产物会内联。
+两个包共用同一个 peer 依赖 `@ew-color-picker/utils@^2.0.23`：ESM/CJS 产物不内联它，已经用了 `ew-color-picker` 的项目会复用同一份；只有 IIFE 产物会内联。
 
 ## 目录结构
 
