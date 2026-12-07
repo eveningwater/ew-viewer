@@ -101,3 +101,37 @@
 .ew-code-copy:hover {
   color: var(--ew-doc-accent, #2563eb);
 }
+
+/* 示例源码的轻量高亮，配色对齐 vitesse 主题 */
+.ew-doc-demo__code .hl-com {
+  color: #a0a1a7;
+  font-style: italic;
+}
+
+.ew-doc-demo__code .hl-str {
+  color: #50a14f;
+}
+
+.ew-doc-demo__code .hl-kw {
+  color: #a626a4;
+}
+
+.ew-doc-demo__code .hl-num {
+  color: #986801;
+}
+
+[data-theme='dark'] .ew-doc-demo__code .hl-com {
+  color: #7f848e;
+}
+
+[data-theme='dark'] .ew-doc-demo__code .hl-str {
+  color: #98c379;
+}
+
+[data-theme='dark'] .ew-doc-demo__code .hl-kw {
+  color: #c678dd;
+}
+
+[data-theme='dark'] .ew-doc-demo__code .hl-num {
+  color: #d19a66;
+}

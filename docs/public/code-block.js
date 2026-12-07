@@ -1,10 +1,83 @@
-/* 代码块增强：给文档代码块和示例源码挂「复制」按钮。
- * 文档代码块的按钮悬浮在卡片右上角；示例源码复用示例自带的工具条，避免多出一条重复的栏。
+/* 代码块增强：
+ * 1. 文档代码块（.ew-doc-code）挂悬浮复制按钮；
+ * 2. 示例源码（.ew-doc-demo__code）做轻量 TSX 高亮，复制按钮并入示例自带工具条。
  * SPA 切换页面后新块也能补上。
  */
 (() => {
   const isZh = () => (document.documentElement.lang || "en").startsWith("zh");
   const label = () => (isZh() ? "复制" : "Copy");
+
+  const escapeHtml = (text) =>
+    text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const KEYWORDS = new Set([
+    "import",
+    "from",
+    "export",
+    "default",
+    "const",
+    "let",
+    "var",
+    "function",
+    "return",
+    "if",
+    "else",
+    "for",
+    "while",
+    "new",
+    "class",
+    "extends",
+    "implements",
+    "interface",
+    "type",
+    "enum",
+    "await",
+    "async",
+    "try",
+    "catch",
+    "finally",
+    "throw",
+    "typeof",
+    "instanceof",
+    "in",
+    "of",
+    "this",
+    "super",
+    "null",
+    "undefined",
+    "true",
+    "false",
+    "void",
+    "as",
+    "declare",
+    "readonly",
+    "public",
+    "private",
+    "protected",
+  ]);
+
+  /** 注释 / 字符串 / 标识符 / 数字，够用于示例源码的 TSX 片段 */
+  const TOKEN =
+    /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b([A-Za-z_$][\w$]*)\b|(\d+(?:\.\d+)?)/g;
+
+  const highlight = (code) => {
+    let out = "";
+    let last = 0;
+    let match;
+    TOKEN.lastIndex = 0;
+    while ((match = TOKEN.exec(code))) {
+      out += escapeHtml(code.slice(last, match.index));
+      const [raw, comment, str, word, num] = match;
+      if (comment) out += `<span class="hl-com">${escapeHtml(raw)}</span>`;
+      else if (str) out += `<span class="hl-str">${escapeHtml(raw)}</span>`;
+      else if (word && KEYWORDS.has(word)) out += `<span class="hl-kw">${escapeHtml(raw)}</span>`;
+      else if (num) out += `<span class="hl-num">${escapeHtml(raw)}</span>`;
+      else out += escapeHtml(raw);
+      last = match.index + raw.length;
+    }
+    out += escapeHtml(code.slice(last));
+    return out;
+  };
 
   const copyText = (text, done) => {
     const fallback = () => {
@@ -46,6 +119,12 @@
   };
 
   const decorateDemoCode = (pre) => {
+    // 高亮只做一次，节点被重新创建时才会再次执行
+    if (!pre.dataset.highlighted) {
+      pre.innerHTML = highlight(pre.textContent);
+      pre.dataset.highlighted = "1";
+    }
+
     const demo = pre.closest(".ew-doc-demo");
     const toolbar = demo && demo.querySelector(".ew-doc-demo__toolbar");
     if (!toolbar || toolbar.querySelector(".ew-code-copy")) return;
