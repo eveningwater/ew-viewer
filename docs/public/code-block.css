@@ -1,11 +1,13 @@
-/* 代码块外观：卡片 + 右下角复制按钮（按钮由 code-block.js 挂载） */
+/* 代码块外观：卡片 + 复制按钮（按钮与示例工具条由 code-block.js 挂载） */
 .ew-doc-code,
-.ew-doc-demo__source {
+.ew-doc-demo__code {
   position: relative;
+  margin: 0 0 18px;
   border-radius: 12px;
-  border: 1px solid var(--ew-doc-border);
+  border: 1px solid var(--ew-doc-border) !important;
   background: var(--ew-doc-surface);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  overflow: auto;
 }
 
 .ew-doc-code pre,
@@ -13,9 +15,13 @@
   margin: 0;
   padding: 16px 18px;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 13px;
-  line-height: 1.72;
+  font-size: 12.5px;
+  line-height: 1.62;
   tab-size: 2;
+}
+
+.ew-doc-code pre {
+  overflow: auto;
 }
 
 .ew-doc-code pre code {
@@ -23,7 +29,8 @@
 }
 
 .ew-doc-code .shiki {
-  border-radius: 12px;
+  border-radius: 0;
+  background: transparent !important;
 }
 
 .ew-doc-code pre::-webkit-scrollbar,
@@ -37,10 +44,35 @@
   background: var(--ew-doc-border);
 }
 
+/* 示例工具栏：左边是 Show code / Hide code，右边是复制按钮 */
+.ew-doc-demo__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 2px 8px;
+}
+
+.ew-doc-demo__toolbar .ew-doc-textbtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ew-doc-text-2, #57606a);
+  background: var(--ew-doc-surface);
+  border: 1px solid var(--ew-doc-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.ew-doc-demo__toolbar .ew-doc-textbtn:hover {
+  color: var(--ew-doc-accent, #2563eb);
+  border-color: currentColor;
+}
+
 .ew-code-copy {
-  position: absolute;
-  top: 8px;
-  right: 8px;
   padding: 3px 10px;
   font-size: 12px;
   line-height: 1.6;
@@ -53,8 +85,16 @@
   transition: opacity 0.15s ease, color 0.15s ease;
 }
 
-.ew-doc-code:hover .ew-code-copy,
-.ew-code-copy:focus-visible {
+.ew-doc-code > .ew-code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+}
+
+.ew-doc-code:hover > .ew-code-copy,
+.ew-code-copy:focus-visible,
+.ew-doc-demo__toolbar .ew-code-copy {
   opacity: 1;
 }
 
