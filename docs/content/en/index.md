@@ -4,7 +4,7 @@ layout: home
 hero:
   name: ew-viewer / ew-auto-image
   text: Image preview + long-image cropping
-  tagline: Two lightweight image display packages with zero UI dependencies; you bring the CSS.
+  tagline: Two lightweight image packages — a single peer dependency (@ew-color-picker/utils), styles imported by you.
   actions:
     - theme: primary
       text: Get started

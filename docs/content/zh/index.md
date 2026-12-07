@@ -4,7 +4,7 @@ layout: home
 hero:
   name: ew-viewer / ew-auto-image
   text: 图片预览 + 长图裁剪
-  tagline: 两个零 UI 依赖的图片展示包，样式自己引入。
+  tagline: 两个轻量图片包，只依赖一个 peer 包 @ew-color-picker/utils，样式自行引入。
   actions:
     - theme: primary
       text: 快速开始
