@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["ew-solid-press.config.ts", "plugins/**/*.ts", "demos/**/*.tsx"]
+  "include": ["ew-solid-press.config.ts", "demos/**/*.tsx"]
 }

@@ -7,7 +7,7 @@
     "node": "^20.0.0 || >=22.0.0"
   },
   "scripts": {
-    "dev": "EW_DOCS_DEV=1 ew-solid-press dev",
+    "dev": "ew-solid-press dev",
     "build": "ew-solid-press build",
     "preview": "ew-solid-press preview"
   },
@@ -17,7 +17,7 @@
     "ew-viewer": "^0.0.3"
   },
   "devDependencies": {
-    "ew-solid-press": "0.0.6-beta.5",
+    "ew-solid-press": "0.0.6-beta.6",
     "solid-js": "^1.9.5",
     "typescript": "~5.7.2",
     "vite": "^6.3.1"

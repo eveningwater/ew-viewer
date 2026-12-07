@@ -12,7 +12,7 @@ All notable changes to this project are documented in this file. The format is b
 
 - Rebuilt the documentation site with [`ew-solid-press`](https://www.npmjs.com/package/ew-solid-press) `0.0.6-beta.5`, replacing the VitePress setup; markdown now lives in `docs/content/{en,zh}` and live examples are Solid demo components.
 - Added a friends-links block to the navigation dropdown and footer: `ew-solid-ui`, `ew-color-picker`, `ew-solid-press`.
-- Code blocks now use the Shiki `vitesse-light` / `vitesse-dark` themes and ship a copy button, injected through the local `docs/plugins/code-block.ts` plugin. Demo sources get a lightweight TSX tokenizer and share the same copy button.
+- Docs upgraded to `ew-solid-press@0.0.6-beta.6`: code blocks and demo sources use its built-in Shiki highlighting (`vitesse-light` / `vitesse-dark`) and copy buttons, so the local `docs/plugins/code-block.ts` workaround was removed.
 - The viewer demo no longer auto-opens the preview layer when a docs page loads.
 - Code blocks use Shiki with the `vitesse-light` / `vitesse-dark` themes and a hover copy button.
 - The `ew-viewer` demo no longer opens the preview layer on page load; it only opens from the buttons.
