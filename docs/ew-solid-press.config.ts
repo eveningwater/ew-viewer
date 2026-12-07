@@ -1,5 +1,8 @@
 import { defineDocsConfig } from "ew-solid-press";
-import type { NavItem, SidebarConfig } from "ew-solid-press";
+import type { NavItem, SidebarItem } from "ew-solid-press";
+
+/** SidebarConfig 没有从包根导出，这里按同样结构声明 */
+type Sidebar = Record<string, SidebarItem[]>;
 
 /** 部署到子路径时（如 GitHub Pages 的 /ew-viewer/）由 CI 通过 SITE_BASE 传入 */
 const base = (process.env.SITE_BASE || "/").replace(/\/*$/, "/");
@@ -38,7 +41,7 @@ const zhNav: NavItem[] = [
   },
 ];
 
-const enSidebar: SidebarConfig = {
+const enSidebar: Sidebar = {
   "/": [
     {
       text: "Guide",
@@ -57,7 +60,7 @@ const enSidebar: SidebarConfig = {
   ],
 };
 
-const zhSidebar: SidebarConfig = {
+const zhSidebar: Sidebar = {
   "/": [
     {
       text: "指南",
