@@ -1,4 +1,7 @@
-# ew-viewer
+---
+title: ew-viewer
+---
+
 
 图片预览层：缩放、旋转、翻转、全屏、缩略图与无缝滑动的自动轮播。有一个 peer 依赖 `@ew-color-picker/utils`。
 
@@ -37,11 +40,7 @@ new EWViewer({ img: ["/a.png"], previewMode: "bg" });
 
 ## 在线示例
 
-::: tip 说明
-在线示例通过 unpkg 加载包产物，需要网络可用，且 npm 上已发布对应版本；依赖新的样式引入方式时，请确保 CDN 上的版本与本页文档一致。
-:::
-
-<ViewerPlayground />
+<Demo name="viewer-basic" title="打开预览层" />
 
 ## 选项
 
@@ -110,4 +109,7 @@ new EWViewer({
 每个实例持有自己的根节点，互不替换；`destroy()` 只移除自己的节点。
 
 **需要自己安装 `@ew-color-picker/utils` 吗？**
-需要，它是 peer 依赖（>= `2.0.23`）；npm 7+ / pnpm 8+ 会自动安装，已经用了 `ew-color-picker` 的项目共用同一份。
+需要，它是 peer 依赖（0.0.3 起为 `^2.0.26`）；npm 7+ / pnpm 8+ 会自动安装，已经用了 `ew-color-picker` 的项目共用同一份。
+
+**点击图片周围的空白没有关闭预览层？**
+0.0.3 已修复：铺满内容区的图片框不再参与命中，点击留白可以关闭，点击图片本身不会触发关闭。

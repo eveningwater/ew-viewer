@@ -50,12 +50,15 @@ new EWAutoImage("/long.png", { scale: 16 / 9 }, ".host");
 ## 目录结构
 
 ```
-docs/                 # VitePress 文档站：英文在 /，中文在 /zh
-  .vitepress/         # 配置、主题与两个在线示例组件
-  public/             # 演示动图等静态资源
-  packages/           # 两个包的 API 页面
-playground/           # 独立的 Vite demo，构建后并入文档站
+docs/                       # ew-solid-press 文档站：英文在 /，中文在 /zh
+  ew-solid-press.config.ts  # 导航、侧边栏、页脚与友情链接配置
+  content/en, content/zh    # 各语言的 markdown 页面
+  demos/                    # Solid 示例组件，用 <Demo name="..." /> 嵌入
+  public/                   # 演示动图与静态图片
+playground/                 # 独立的 Vite demo，构建后并入文档站
 ```
+
+文档站使用 [`ew-solid-press`](https://www.npmjs.com/package/ew-solid-press)（最新 beta）构建，导航与页脚都带**友情链接**，指向 `ew-solid-ui`、`ew-color-picker`、`ew-solid-press`。
 
 `playground` 与 `docs` 都安装 npm 上**已发布**的 `ew-viewer` / `ew-auto-image`，因此站点展示的始终是最新版本。想预览还未发布的本地改动，可以从 `ew-solid-ui` 里 `pnpm link`，或临时在 `playground/vite.config.ts` 里加 `resolve.alias`。
 
@@ -65,13 +68,13 @@ playground/           # 独立的 Vite demo，构建后并入文档站
 pnpm install
 pnpm dev         # playground，http://localhost:5273
 pnpm docs        # 文档站 dev server
-pnpm docs:build  # vitepress 构建
-pnpm site:build  # 文档站 + playground 输出到 docs/.vitepress/dist
+pnpm docs:build  # ew-solid-press 构建
+pnpm site:build  # 文档站 + playground 输出到 docs/dist
 ```
 
 ## 部署
 
-`.github/workflows/docs.yml` 在每次推送到 `main` 时执行 `pnpm site:build`，并把 `docs/.vitepress/dist` 发布到 GitHub Pages。使用自定义域名时把仓库变量 `SITE_BASE` 设为 `/`；项目站点默认 `/<repo>/`。
+`.github/workflows/docs.yml` 在每次推送到 `main` 时执行 `pnpm site:build`，并把 `docs/dist` 发布到 GitHub Pages。使用自定义域名时把仓库变量 `SITE_BASE` 设为 `/`；项目站点默认 `/<repo>/`。
 
 包的发布流程在 [`ew-solid-ui`](https://github.com/eveningwater/ew-solid-ui) 中进行。
 

@@ -1,4 +1,7 @@
-# ew-viewer
+---
+title: ew-viewer
+---
+
 
 Image viewer with zoom, rotate, flip, fullscreen, thumbnails and a seamless sliding carousel. One peer dependency: `@ew-color-picker/utils`.
 
@@ -37,11 +40,7 @@ new EWViewer({ img: ["/a.png"], previewMode: "bg" });
 
 ## Online example
 
-::: tip Note
-The online examples load the published bundles from unpkg, so they need network access and a published version on npm. Make sure the CDN version matches this documentation when relying on the static stylesheet import.
-:::
-
-<ViewerPlayground />
+<Demo name="viewer-basic" title="Open the preview layer" />
 
 ## Options
 
@@ -110,4 +109,7 @@ All DOM access happens inside the constructor and instance methods; outside a br
 Each instance owns its own root node; `destroy()` only removes its own node.
 
 **Do I need to install `@ew-color-picker/utils`?**
-Yes, it is a peer dependency (>= `2.0.23`); npm 7+ and pnpm 8+ install it automatically, and existing `ew-color-picker` users share the same copy.
+Yes, it is a peer dependency (`^2.0.26` since 0.0.3); npm 7+ and pnpm 8+ install it automatically, and existing `ew-color-picker` users share the same copy.
+
+**Clicking the empty area around the image does not close the viewer?**
+That was fixed in 0.0.3: the fitted image box no longer takes the hit area, so clicks on the padding close the viewer while clicks on the image itself do not.

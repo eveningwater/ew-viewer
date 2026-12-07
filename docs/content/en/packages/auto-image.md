@@ -1,6 +1,9 @@
-# ew-auto-image
+---
+title: ew-auto-image
+---
 
-A plugin that auto-crops long images and pans them inside a fixed frame on hover. One peer dependency: `@ew-color-picker/utils`.
+
+A plugin that auto-crops long or wide images and pans them inside a fixed frame on hover. One peer dependency: `@ew-color-picker/utils`.
 
 ## Install
 
@@ -33,11 +36,13 @@ One container can hold multiple instances; each renders its own `.ew-auto-image-
 
 ## Online example
 
-::: tip Note
-The online examples load the published bundles from unpkg, so they need network access and a published version on npm.
-:::
+Vertical long image — the cursor moves up and down:
 
-<AutoImagePlayground />
+<Demo name="auto-image-long" title="Tall image, vertical panning" />
+
+Wide image — the cursor moves left and right:
+
+<Demo name="auto-image-wide" title="Wide image, horizontal panning" />
 
 ## Options
 
@@ -55,10 +60,10 @@ The online examples load the published bundles from unpkg, so they need network 
 
 ## Behaviour
 
-- `scale` drives the crop: the preview height is `width / scale`, and the long image is cropped with `object-fit: cover`.
-- On hover a full-size copy of the long image is overlaid and panned in two dimensions: the cursor's x/y position maps to `object-position` x/y, so moving horizontally and vertically reveals the matching part of the long image. The frame keeps its size, the image is not zoomed.
+- `scale` drives the crop: the preview height is `width / scale`, and the image is cropped with `object-fit: cover`.
+- On hover a full-size copy of the image is overlaid and panned in two dimensions: the cursor's x/y position maps to `object-position` x/y, so moving horizontally and vertically reveals the matching part. The frame keeps its size, the image is not zoomed.
 - The overlay hides 100ms after the pointer leaves, avoiding flicker while moving.
-- The bottom progress bar width equals the vertical percentage, hinting which part of the long image is visible.
+- The bottom progress bar width equals the vertical percentage, hinting which part of the image is visible.
 
 ## FAQ
 

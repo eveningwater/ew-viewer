@@ -87,13 +87,13 @@ See the [ew-auto-image API](/packages/auto-image) for all options and methods.
 
 The IIFE bundles inline `@ew-color-picker/utils`; the globals are `EWViewer` and `EWAutoImage`.
 
-## Local development
+## Source and releases
+
+The package sources live in [ew-solid-ui](https://eveningwater.github.io/ew-solid-ui/); this site is built from the docs and playground repository with [ew-solid-press](https://www.npmjs.com/package/ew-solid-press).
 
 ```bash
 pnpm install
-pnpm dev        # playground, http://localhost:5273
-pnpm docs       # this docs site, http://localhost:5173
-pnpm test       # unit tests for both packages
-pnpm typecheck  # tsc --noEmit
-pnpm build      # ESM / CJS / IIFE + d.ts + style.css
+pnpm dev         # playground, http://localhost:5273
+pnpm docs        # this docs site
+pnpm site:build  # docs + playground into docs/dist
 ```

@@ -50,12 +50,15 @@ Full option tables, methods and behaviour notes live in the docs site:
 ## What lives here
 
 ```
-docs/                 # VitePress site: English at /, Chinese at /zh
-  .vitepress/         # config, theme and the two playground components
-  public/             # demo gifs and static assets
-  packages/           # API pages for both packages
-playground/           # standalone Vite demo, built into the docs site
+docs/                       # ew-solid-press site: English at /, Chinese at /zh
+  ew-solid-press.config.ts  # nav, sidebar, footer and the friends-links block
+  content/en, content/zh    # markdown pages per locale
+  demos/                    # Solid demo components embedded with <Demo name="..." />
+  public/                   # demo gifs and static images
+playground/                 # standalone Vite demo, built into the docs site
 ```
+
+The docs site is built with [`ew-solid-press`](https://www.npmjs.com/package/ew-solid-press) (latest beta). Its navigation and footer ship a **friends-links** block pointing at `ew-solid-ui`, `ew-color-picker` and `ew-solid-press`.
 
 `playground` and `docs` install the **published** `ew-viewer` / `ew-auto-image` from npm, so the site always reflects the latest release. To preview unreleased local changes, link the packages from `ew-solid-ui` with `pnpm link` or temporarily add a `resolve.alias` in `playground/vite.config.ts`.
 
@@ -65,13 +68,13 @@ playground/           # standalone Vite demo, built into the docs site
 pnpm install
 pnpm dev         # playground, http://localhost:5273
 pnpm docs        # docs site dev server
-pnpm docs:build  # vitepress build
-pnpm site:build  # docs + playground into docs/.vitepress/dist
+pnpm docs:build  # ew-solid-press build
+pnpm site:build  # docs + playground into docs/dist
 ```
 
 ## Deployment
 
-`.github/workflows/docs.yml` builds `pnpm site:build` and publishes `docs/.vitepress/dist` to GitHub Pages on every push to `main`. Set the repository variable `SITE_BASE` to `/` when serving from a custom domain; project pages use `/<repo>/` by default.
+`.github/workflows/docs.yml` builds `pnpm site:build` and publishes `docs/dist` to GitHub Pages on every push to `main`. Set the repository variable `SITE_BASE` to `/` when serving from a custom domain; project pages use `/<repo>/` by default.
 
 Package releases are handled in [`ew-solid-ui`](https://github.com/eveningwater/ew-solid-ui).
 

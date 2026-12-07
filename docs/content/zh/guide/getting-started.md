@@ -1,6 +1,6 @@
 # 快速开始
 
-两个包彼此独立，可以单独安装使用。
+两个包互相独立，按需安装即可。
 
 ## 安装
 
@@ -12,18 +12,18 @@ pnpm add ew-viewer
 pnpm add ew-auto-image
 ```
 
-两个包共用一个 peer 依赖 `@ew-color-picker/utils`（npm 7+ / pnpm 8+ 会自动安装），也不需要引入 UI 框架。
+两个包共用同一个 peer 依赖 `@ew-color-picker/utils`（npm 7+ / pnpm 8+ 会自动安装），不依赖任何 UI 框架。
 
 ## 引入样式
 
-包内**不做运行时样式注入**，需要自己引入一份 CSS：
+包**不会**在运行时注入样式，需要自己引入 CSS：
 
 ```ts
 import "ew-viewer/style.css";
 import "ew-auto-image/style.css";
 ```
 
-样式只在文档中引入一次，多实例共享，`destroy()` 不会移除它。使用 IIFE 产物时通过 `<link>` 引入 `dist/style.css`。
+样式由所有实例共享，每个文档引入一次即可；`destroy()` 不会移除样式。使用 IIFE 产物时改为通过 `<link>` 引入 `dist/style.css`。
 
 ## ew-viewer
 
@@ -36,7 +36,7 @@ const viewer = new EWViewer({
   previewMode: "img",
 });
 
-// 打开第 0 张
+// 打开第一张图
 viewer.viewImage();
 ```
 
@@ -48,7 +48,7 @@ new EWViewer(document.querySelector("img")!).viewImage();
 new EWViewer([img1, img2]).viewImage();
 ```
 
-更多配置见 [ew-viewer API](/zh/packages/viewer)。
+完整配置见 [ew-viewer API](/zh/packages/viewer)。
 
 ## ew-auto-image
 
@@ -65,7 +65,7 @@ new EWAutoImage(
 
 同一容器可以创建多个实例，各自渲染自己的节点，互不覆盖。
 
-更多配置见 [ew-auto-image API](/zh/packages/auto-image)。
+完整配置见 [ew-auto-image API](/zh/packages/auto-image)。
 
 ## CDN
 
@@ -85,15 +85,15 @@ new EWAutoImage(
 </script>
 ```
 
-IIFE 产物已内联 `@ew-color-picker/utils`，全局变量分别是 `EWViewer` 与 `EWAutoImage`。
+IIFE 产物会内联 `@ew-color-picker/utils`，全局变量为 `EWViewer` 与 `EWAutoImage`。
 
-## 本地开发
+## 源码与发布
+
+包源码在 [ew-solid-ui](https://eveningwater.github.io/ew-solid-ui/)，本站由文档与 playground 仓库使用 [ew-solid-press](https://www.npmjs.com/package/ew-solid-press) 构建。
 
 ```bash
 pnpm install
-pnpm dev        # playground，http://localhost:5273
-pnpm docs       # 本站文档，http://localhost:5173
-pnpm test       # 两个包的单测
-pnpm typecheck  # tsc --noEmit
-pnpm build      # ESM / CJS / IIFE + d.ts + style.css
+pnpm dev         # playground，http://localhost:5273
+pnpm docs        # 本站文档
+pnpm site:build  # 文档 + playground 输出到 docs/dist
 ```

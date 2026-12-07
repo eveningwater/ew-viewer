@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format is b
 
 > The package sources now live in [`ew-solid-ui`](https://github.com/eveningwater/ew-solid-ui), which is where releases are cut. This file keeps the history up to `0.0.2`; this repository only maintains the documentation site and playground from here on.
 
+## [Unreleased]
+
+### Docs
+
+- Rebuilt the documentation site with [`ew-solid-press`](https://www.npmjs.com/package/ew-solid-press) `0.0.6-beta.5`, replacing the VitePress setup; markdown now lives in `docs/content/{en,zh}` and live examples are Solid demo components.
+- Added a friends-links block to the navigation dropdown and footer: `ew-solid-ui`, `ew-color-picker`, `ew-solid-press`.
+- The docs and playground now consume `ew-viewer@^0.0.3` (peer `@ew-color-picker/utils@^2.0.26`).
+
 ## [0.0.2] - 2026-12-01
 
 ### ew-auto-image

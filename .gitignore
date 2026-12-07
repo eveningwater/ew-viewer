@@ -3,7 +3,6 @@ dist
 coverage
 .DS_Store
 *.log
-docs/.vitepress/cache
-docs/.vitepress/.temp
-docs/.vitepress/dist
+docs/dist
+docs/.ew-solid-press
 .screenshots

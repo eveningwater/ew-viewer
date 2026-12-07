@@ -2,15 +2,26 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and both packages share one version number under [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-> The package sources now live in [`ew-solid-ui`](https://github.com/eveningwater/ew-solid-ui), which is where releases are cut. This page keeps the history up to `0.0.2`.
+> The package sources now live in [ew-solid-ui](https://eveningwater.github.io/ew-solid-ui/), which is where releases are cut. This page keeps the history of the published packages.
 
-## [0.0.2] - 2026-12-01
+## ew-viewer 0.0.3 - 2026-12-07
+
+### Fixed
+
+- Clicking the empty space around the image closes the viewer: the fitted image box no longer takes the hit area, while clicks on the image itself still do not close it.
+- Image URLs are escaped before entering the template, `bg` mode sets `background-image` through CSSOM and the title is rendered with `textContent`, so crafted URLs or filenames cannot inject attributes or nodes.
+
+### Dependencies
+
+- `@ew-color-picker/utils` peer dependency raised to `^2.0.26`.
+
+## 0.0.2 - 2026-12-01
 
 ### ew-auto-image
 
 #### Changed
 
-- Hover now pans the long image in two dimensions inside the fixed frame (cursor x/y maps to `object-position` x/y); the image keeps its scale.
+- Hover now pans the image in two dimensions inside the fixed frame (cursor x/y maps to `object-position` x/y); the image keeps its scale.
 
 #### Removed
 
@@ -19,9 +30,9 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Dependencies
 
-- Bump the `@ew-color-picker/utils` peer dependency to `^2.0.23` for both packages.
+- The `@ew-color-picker/utils` peer dependency was raised to `^2.0.23` for both packages.
 
-## [0.0.1] - 2026-11-29
+## 0.0.1 - 2026-11-29
 
 First public release of `ew-viewer` and `ew-auto-image`, split out of the legacy `ewViewer` / `ewAutoImage` plugins into standalone npm packages.
 
@@ -47,7 +58,7 @@ First public release of `ew-viewer` and `ew-auto-image`, split out of the legacy
 
 #### Added
 
-- `scale`, `alt`, `direction` options; ESM / CJS / IIFE bundles, `d.ts` and a standalone `style.css`.
+- `scale`, `alt` and `direction` options; ESM / CJS / IIFE bundles, `d.ts` and a standalone `style.css`.
 
 #### Changed
 
@@ -58,5 +69,3 @@ First public release of `ew-viewer` and `ew-auto-image`, split out of the legacy
 #### Fixed
 
 - Multiple instances in one container no longer overwrite each other, and the hover zoom hides reliably.
-
-Full details: [ew-viewer](/packages/viewer), [ew-auto-image](/packages/auto-image).
