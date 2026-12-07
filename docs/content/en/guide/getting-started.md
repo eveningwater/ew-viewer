@@ -1,4 +1,6 @@
-# Getting started
+---
+title: Getting started
+---
 
 The two packages are independent — install whichever one you need.
 

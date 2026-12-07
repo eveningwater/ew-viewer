@@ -12,6 +12,8 @@
 
 - 文档站改用 [`ew-solid-press`](https://www.npmjs.com/package/ew-solid-press) `0.0.6-beta.5` 重构，移除原有 VitePress 实现；markdown 放在 `docs/content/{en,zh}`，在线示例改为 Solid 示例组件。
 - 导航下拉与页脚新增友情链接：`ew-solid-ui`、`ew-color-picker`、`ew-solid-press`。
+- 代码块改用 Shiki 的 `vitesse-light` / `vitesse-dark` 主题并加上复制按钮，由本地插件 `docs/plugins/code-block.ts` 注入。
+- viewer 示例不再在进入文档页面时自动打开预览层。
 - 文档站与 playground 的 `ew-viewer` 依赖升级到 `^0.0.3`（peer 为 `@ew-color-picker/utils@^2.0.26`）。
 
 ## [0.0.2] - 2026-12-01

@@ -1,5 +1,6 @@
 import { defineDocsConfig } from "ew-solid-press";
 import type { NavItem, SidebarItem } from "ew-solid-press";
+import { codeBlockHead, codeBlockPlugin } from "./plugins/code-block";
 
 /** SidebarConfig 没有从包根导出，这里按同样结构声明 */
 type Sidebar = Record<string, SidebarItem[]>;
@@ -9,6 +10,9 @@ const base = (process.env.SITE_BASE || "/").replace(/\/*$/, "/");
 
 /** playground 是站点下的静态子目录，用绝对地址避免被语言前缀改写 */
 const playgroundUrl = "https://eveningwater.github.io/ew-viewer/playground/";
+
+/** 开发期 HTML 外壳不走插件的 transformHtml，由 scripts.dev 打标后改用 head 注入 */
+const isDev = process.env.EW_DOCS_DEV === "1";
 
 /** 友情链接：顶部导航下拉与页脚「友情链接」共用一份配置 */
 const friendLinks = [
@@ -86,6 +90,11 @@ export default defineDocsConfig({
   base,
   siteUrl: "https://eveningwater.github.io/ew-viewer",
   cleanUrls: true,
+  head: isDev ? codeBlockHead(base) : [],
+  plugins: [codeBlockPlugin(base)],
+  markdown: {
+    theme: { light: "vitesse-light", dark: "vitesse-dark" },
+  },
   locales: {
     root: {
       label: "English",

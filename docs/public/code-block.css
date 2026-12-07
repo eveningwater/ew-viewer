@@ -1,0 +1,63 @@
+/* 代码块外观：卡片 + 右下角复制按钮（按钮由 code-block.js 挂载） */
+.ew-doc-code,
+.ew-doc-demo__source {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid var(--ew-doc-border);
+  background: var(--ew-doc-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ew-doc-code pre,
+.ew-doc-demo__code {
+  margin: 0;
+  padding: 16px 18px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.72;
+  tab-size: 2;
+}
+
+.ew-doc-code pre code {
+  font-family: inherit;
+}
+
+.ew-doc-code .shiki {
+  border-radius: 12px;
+}
+
+.ew-doc-code pre::-webkit-scrollbar,
+.ew-doc-demo__code::-webkit-scrollbar {
+  height: 8px;
+}
+
+.ew-doc-code pre::-webkit-scrollbar-thumb,
+.ew-doc-demo__code::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--ew-doc-border);
+}
+
+.ew-code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ew-doc-text-2, #57606a);
+  background: var(--ew-doc-bg, #fff);
+  border: 1px solid var(--ew-doc-border);
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.ew-doc-code:hover .ew-code-copy,
+.ew-code-copy:focus-visible {
+  opacity: 1;
+}
+
+.ew-code-copy:hover {
+  color: var(--ew-doc-accent, #2563eb);
+}

@@ -12,8 +12,8 @@ export default function ViewerBasic() {
   let viewer: EWViewer | undefined;
 
   onMount(() => {
+    // 只创建实例，不自动打开，避免进入文档页面就弹出预览层
     viewer = new EWViewer({ img: images, container: host, previewMode: "img" });
-    viewer.viewImage(0);
   });
 
   onCleanup(() => viewer?.destroy());

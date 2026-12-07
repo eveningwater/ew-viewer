@@ -7,7 +7,7 @@
     "node": "^20.0.0 || >=22.0.0"
   },
   "scripts": {
-    "dev": "ew-solid-press dev",
+    "dev": "EW_DOCS_DEV=1 ew-solid-press dev",
     "build": "ew-solid-press build",
     "preview": "ew-solid-press preview"
   },
